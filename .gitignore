@@ -13,3 +13,6 @@ composer.phar
 
 # PHPUnit cache
 .phpunit.result.cache
+
+# Downloaded by update.sh
+openapi-generator-cli*.jar

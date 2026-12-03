@@ -26,3 +26,6 @@
 # in README.md. update.sh does not delete this ignore file or README.md, so the generator
 # honors this and leaves README.md untouched on regen.
 README.md
+
+# Ignores the downloaded generator jar.
+.gitignore
