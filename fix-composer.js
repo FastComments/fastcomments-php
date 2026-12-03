@@ -17,6 +17,9 @@ try {
 
   composerJson.keywords.push(...['fastcomments', 'live-commenting', 'comments-api', 'comments']);
 
+  // The generator rewrites composer.json, so the SSO library used by test/SSO is added back here.
+  composerJson['require-dev']['fastcomments/sso'] = '^0.0.2';
+
   // Format the output with 4 spaces indentation and write back
   fs.writeFileSync(composerPath, JSON.stringify(composerJson, null, 4) + '\n');
   console.log('composer.json updated successfully');

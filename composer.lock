@@ -4,54 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4d31fdf40047b4833226abc76b7d1407",
+    "content-hash": "48107674095419c70e7f1a60f3a7648a",
     "packages": [
-        {
-            "name": "fastcomments/sso",
-            "version": "v0.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/FastComments/fastcomments-php-sso.git",
-                "reference": "f2d0cb85e29086ad6d85c5a2da911dd1066a572e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/FastComments/fastcomments-php-sso/zipball/f2d0cb85e29086ad6d85c5a2da911dd1066a572e",
-                "reference": "f2d0cb85e29086ad6d85c5a2da911dd1066a572e",
-                "shasum": ""
-            },
-            "require": {
-                "ext-hash": "*",
-                "ext-json": "*",
-                "guzzlehttp/guzzle": "^7.3",
-                "php": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^8.0 || ^9.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "FastComments\\SSO\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "FastComments",
-                    "homepage": "https://fastcomments.com"
-                }
-            ],
-            "description": "FastComments SSO (Single Sign-On) implementation for PHP",
-            "support": {
-                "issues": "https://github.com/FastComments/fastcomments-php-sso/issues",
-                "source": "https://github.com/FastComments/fastcomments-php-sso/tree/v0.0.1"
-            },
-            "time": "2025-03-26T23:36:19+00:00"
-        },
         {
             "name": "guzzlehttp/guzzle",
             "version": "7.10.0",
@@ -1052,6 +1006,52 @@
                 "source": "https://github.com/igorw/evenement/tree/v3.0.2"
             },
             "time": "2023-08-08T05:53:35+00:00"
+        },
+        {
+            "name": "fastcomments/sso",
+            "version": "v0.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/FastComments/fastcomments-php-sso.git",
+                "reference": "9fc6174e2059206b5b08c135570cdc0c883b9915"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/FastComments/fastcomments-php-sso/zipball/9fc6174e2059206b5b08c135570cdc0c883b9915",
+                "reference": "9fc6174e2059206b5b08c135570cdc0c883b9915",
+                "shasum": ""
+            },
+            "require": {
+                "ext-hash": "*",
+                "ext-json": "*",
+                "guzzlehttp/guzzle": "^7.3",
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^8.0 || ^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "FastComments\\SSO\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "FastComments",
+                    "homepage": "https://fastcomments.com"
+                }
+            ],
+            "description": "FastComments SSO (Single Sign-On) implementation for PHP",
+            "support": {
+                "issues": "https://github.com/FastComments/fastcomments-php-sso/issues",
+                "source": "https://github.com/FastComments/fastcomments-php-sso/tree/v0.0.2"
+            },
+            "time": "2026-12-03T08:01:26+00:00"
         },
         {
             "name": "fidry/cpu-core-counter",
@@ -4980,7 +4980,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.1",
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*"

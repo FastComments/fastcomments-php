@@ -101,13 +101,11 @@ class SSOTest extends TestCase
         // Verify the token is valid JSON
         $decoded = json_decode($token, true);
         $this->assertIsArray($decoded);
-        $this->assertArrayHasKey('username', $decoded);
-        $this->assertArrayHasKey('email', $decoded);
-        $this->assertArrayHasKey('avatar', $decoded);
+        $this->assertSame(['simpleSSOUser'], array_keys($decoded));
 
         // Verify the values
-        $this->assertEquals(self::USER_ID, $decoded['username']);
-        $this->assertEquals(self::EMAIL, $decoded['email']);
-        $this->assertEquals(self::AVATAR, $decoded['avatar']);
+        $this->assertEquals(self::USER_ID, $decoded['simpleSSOUser']['username']);
+        $this->assertEquals(self::EMAIL, $decoded['simpleSSOUser']['email']);
+        $this->assertEquals(self::AVATAR, $decoded['simpleSSOUser']['avatar']);
     }
 }
