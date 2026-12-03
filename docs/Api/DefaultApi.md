@@ -17,9 +17,11 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**bulkAggregateQuestionResults()**](DefaultApi.md#bulkAggregateQuestionResults) | **POST** /api/v1/question-results-aggregation/bulk |  |
 | [**changeTicketState()**](DefaultApi.md#changeTicketState) | **PATCH** /api/v1/tickets/{id}/state |  |
 | [**combineCommentsWithQuestionResults()**](DefaultApi.md#combineCommentsWithQuestionResults) | **GET** /api/v1/question-results-aggregation/combine/comments |  |
+| [**createAgentTenant()**](DefaultApi.md#createAgentTenant) | **POST** /api/v1/agent-tenants |  |
 | [**createEmailTemplate()**](DefaultApi.md#createEmailTemplate) | **POST** /api/v1/email-templates |  |
 | [**createFeedPost()**](DefaultApi.md#createFeedPost) | **POST** /api/v1/feed-posts |  |
 | [**createModerator()**](DefaultApi.md#createModerator) | **POST** /api/v1/moderators |  |
+| [**createPollVote()**](DefaultApi.md#createPollVote) | **POST** /api/v1/poll-votes |  |
 | [**createQuestionConfig()**](DefaultApi.md#createQuestionConfig) | **POST** /api/v1/question-configs |  |
 | [**createQuestionResult()**](DefaultApi.md#createQuestionResult) | **POST** /api/v1/question-results |  |
 | [**createSubscription()**](DefaultApi.md#createSubscription) | **POST** /api/v1/subscriptions |  |
@@ -29,6 +31,7 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**createTicket()**](DefaultApi.md#createTicket) | **POST** /api/v1/tickets |  |
 | [**createUserBadge()**](DefaultApi.md#createUserBadge) | **POST** /api/v1/user-badges |  |
 | [**createVote()**](DefaultApi.md#createVote) | **POST** /api/v1/votes |  |
+| [**createWebhook()**](DefaultApi.md#createWebhook) | **POST** /api/v1/webhooks |  |
 | [**deleteComment()**](DefaultApi.md#deleteComment) | **DELETE** /api/v1/comments/{id} |  |
 | [**deleteDomainConfig()**](DefaultApi.md#deleteDomainConfig) | **DELETE** /api/v1/domain-configs/{domain} |  |
 | [**deleteEmailTemplate()**](DefaultApi.md#deleteEmailTemplate) | **DELETE** /api/v1/email-templates/{id} |  |
@@ -38,6 +41,8 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**deleteNotificationCount()**](DefaultApi.md#deleteNotificationCount) | **DELETE** /api/v1/notification-count/{id} |  |
 | [**deletePage()**](DefaultApi.md#deletePage) | **DELETE** /api/v1/pages/{id} |  |
 | [**deletePendingWebhookEvent()**](DefaultApi.md#deletePendingWebhookEvent) | **DELETE** /api/v1/pending-webhook-events/{id} |  |
+| [**deletePoll()**](DefaultApi.md#deletePoll) | **DELETE** /api/v1/polls/{commentId} |  |
+| [**deletePollVote()**](DefaultApi.md#deletePollVote) | **DELETE** /api/v1/poll-votes/{id} |  |
 | [**deleteQuestionConfig()**](DefaultApi.md#deleteQuestionConfig) | **DELETE** /api/v1/question-configs/{id} |  |
 | [**deleteQuestionResult()**](DefaultApi.md#deleteQuestionResult) | **DELETE** /api/v1/question-results/{id} |  |
 | [**deleteSSOUser()**](DefaultApi.md#deleteSSOUser) | **DELETE** /api/v1/sso-users/{id} |  |
@@ -47,8 +52,11 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**deleteTenantUser()**](DefaultApi.md#deleteTenantUser) | **DELETE** /api/v1/tenant-users/{id} |  |
 | [**deleteUserBadge()**](DefaultApi.md#deleteUserBadge) | **DELETE** /api/v1/user-badges/{id} |  |
 | [**deleteVote()**](DefaultApi.md#deleteVote) | **DELETE** /api/v1/votes/{id} |  |
+| [**deleteWebhook()**](DefaultApi.md#deleteWebhook) | **DELETE** /api/v1/webhooks/{id} |  |
 | [**flagComment()**](DefaultApi.md#flagComment) | **POST** /api/v1/comments/{id}/flag |  |
 | [**getAuditLogs()**](DefaultApi.md#getAuditLogs) | **GET** /api/v1/audit-logs |  |
+| [**getBatchJob()**](DefaultApi.md#getBatchJob) | **GET** /api/v1/batch-jobs/{id} |  |
+| [**getBatchJobs()**](DefaultApi.md#getBatchJobs) | **GET** /api/v1/batch-jobs |  |
 | [**getCachedNotificationCount()**](DefaultApi.md#getCachedNotificationCount) | **GET** /api/v1/notification-count/{id} |  |
 | [**getComment()**](DefaultApi.md#getComment) | **GET** /api/v1/comments/{id} |  |
 | [**getComments()**](DefaultApi.md#getComments) | **GET** /api/v1/comments |  |
@@ -60,14 +68,20 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**getEmailTemplates()**](DefaultApi.md#getEmailTemplates) | **GET** /api/v1/email-templates |  |
 | [**getFeedPosts()**](DefaultApi.md#getFeedPosts) | **GET** /api/v1/feed-posts |  |
 | [**getHashTags()**](DefaultApi.md#getHashTags) | **GET** /api/v1/hash-tags |  |
+| [**getMe()**](DefaultApi.md#getMe) | **GET** /api/v1/me |  |
 | [**getModerator()**](DefaultApi.md#getModerator) | **GET** /api/v1/moderators/{id} |  |
 | [**getModerators()**](DefaultApi.md#getModerators) | **GET** /api/v1/moderators |  |
 | [**getNotificationCount()**](DefaultApi.md#getNotificationCount) | **GET** /api/v1/notifications/count |  |
 | [**getNotifications()**](DefaultApi.md#getNotifications) | **GET** /api/v1/notifications |  |
 | [**getPageByURLId()**](DefaultApi.md#getPageByURLId) | **GET** /api/v1/pages/by-url-id |  |
+| [**getPageLikes()**](DefaultApi.md#getPageLikes) | **GET** /api/v1/pages/likes |  |
+| [**getPageReacts()**](DefaultApi.md#getPageReacts) | **GET** /api/v1/pages/reacts |  |
 | [**getPages()**](DefaultApi.md#getPages) | **GET** /api/v1/pages |  |
 | [**getPendingWebhookEventCount()**](DefaultApi.md#getPendingWebhookEventCount) | **GET** /api/v1/pending-webhook-events/count |  |
 | [**getPendingWebhookEvents()**](DefaultApi.md#getPendingWebhookEvents) | **GET** /api/v1/pending-webhook-events |  |
+| [**getPoll()**](DefaultApi.md#getPoll) | **GET** /api/v1/polls/{commentId} |  |
+| [**getPollVote()**](DefaultApi.md#getPollVote) | **GET** /api/v1/poll-votes/{id} |  |
+| [**getPollVotes()**](DefaultApi.md#getPollVotes) | **GET** /api/v1/poll-votes |  |
 | [**getQuestionConfig()**](DefaultApi.md#getQuestionConfig) | **GET** /api/v1/question-configs/{id} |  |
 | [**getQuestionConfigs()**](DefaultApi.md#getQuestionConfigs) | **GET** /api/v1/question-configs |  |
 | [**getQuestionResult()**](DefaultApi.md#getQuestionResult) | **GET** /api/v1/question-results/{id} |  |
@@ -93,11 +107,16 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**getUserBadges()**](DefaultApi.md#getUserBadges) | **GET** /api/v1/user-badges |  |
 | [**getVotes()**](DefaultApi.md#getVotes) | **GET** /api/v1/votes |  |
 | [**getVotesForUser()**](DefaultApi.md#getVotesForUser) | **GET** /api/v1/votes/for-user |  |
+| [**getWebhookSamplePayloads()**](DefaultApi.md#getWebhookSamplePayloads) | **GET** /api/v1/webhooks/sample-payloads |  |
+| [**getWebhooks()**](DefaultApi.md#getWebhooks) | **GET** /api/v1/webhooks |  |
+| [**migratePages()**](DefaultApi.md#migratePages) | **POST** /api/v1/pages/migrations |  |
 | [**patchDomainConfig()**](DefaultApi.md#patchDomainConfig) | **PATCH** /api/v1/domain-configs/{domainToUpdate} |  |
 | [**patchHashTag()**](DefaultApi.md#patchHashTag) | **PATCH** /api/v1/hash-tags/{tag} |  |
 | [**patchPage()**](DefaultApi.md#patchPage) | **PATCH** /api/v1/pages/{id} |  |
+| [**patchPoll()**](DefaultApi.md#patchPoll) | **PATCH** /api/v1/polls/{commentId} |  |
 | [**patchSSOUser()**](DefaultApi.md#patchSSOUser) | **PATCH** /api/v1/sso-users/{id} |  |
 | [**putDomainConfig()**](DefaultApi.md#putDomainConfig) | **PUT** /api/v1/domain-configs/{domainToUpdate} |  |
+| [**putPoll()**](DefaultApi.md#putPoll) | **PUT** /api/v1/polls/{commentId} |  |
 | [**putSSOUser()**](DefaultApi.md#putSSOUser) | **PUT** /api/v1/sso-users/{id} |  |
 | [**renderEmailTemplate()**](DefaultApi.md#renderEmailTemplate) | **POST** /api/v1/email-templates/render |  |
 | [**replaceTenantPackage()**](DefaultApi.md#replaceTenantPackage) | **PUT** /api/v1/tenant-packages/{id} |  |
@@ -108,6 +127,7 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**sendLoginLink()**](DefaultApi.md#sendLoginLink) | **POST** /api/v1/tenant-users/{id}/send-login-link |  |
 | [**unBlockUserFromComment()**](DefaultApi.md#unBlockUserFromComment) | **POST** /api/v1/comments/{id}/un-block |  |
 | [**unFlagComment()**](DefaultApi.md#unFlagComment) | **POST** /api/v1/comments/{id}/un-flag |  |
+| [**undoPageMigrations()**](DefaultApi.md#undoPageMigrations) | **POST** /api/v1/pages/migrations/{undoId}/undo |  |
 | [**updateComment()**](DefaultApi.md#updateComment) | **PATCH** /api/v1/comments/{id} |  |
 | [**updateEmailTemplate()**](DefaultApi.md#updateEmailTemplate) | **PATCH** /api/v1/email-templates/{id} |  |
 | [**updateFeedPost()**](DefaultApi.md#updateFeedPost) | **PATCH** /api/v1/feed-posts/{id} |  |
@@ -884,6 +904,64 @@ Note: required parameters and the request body are positional; the optional para
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createAgentTenant()`
+
+```php
+createAgentTenant($create_agent_tenant_body): \FastComments\Client\Model\CreateAgentTenantResponse
+```
+
+
+
+Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+
+$create_agent_tenant_body = new \FastComments\Client\Model\CreateAgentTenantBody(); // \FastComments\Client\Model\CreateAgentTenantBody
+
+
+try {
+    $result = $apiInstance->createAgentTenant($create_agent_tenant_body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->createAgentTenant: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **create_agent_tenant_body** | [**\FastComments\Client\Model\CreateAgentTenantBody**](../Model/CreateAgentTenantBody.md)|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\CreateAgentTenantResponse**](../Model/CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `createEmailTemplate()`
 
 ```php
@@ -1074,6 +1152,72 @@ try {
 ### Return type
 
 [**\FastComments\Client\Model\CreateModeratorResponse**](../Model/CreateModeratorResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createPollVote()`
+
+```php
+createPollVote($tenant_id, $create_poll_vote_body): \FastComments\Client\Model\CreatePollVoteResponse
+```
+
+
+
+Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$create_poll_vote_body = new \FastComments\Client\Model\CreatePollVoteBody(); // \FastComments\Client\Model\CreatePollVoteBody
+
+
+try {
+    $result = $apiInstance->createPollVote($tenant_id, $create_poll_vote_body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->createPollVote: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **create_poll_vote_body** | [**\FastComments\Client\Model\CreatePollVoteBody**](../Model/CreatePollVoteBody.md)|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\CreatePollVoteResponse**](../Model/CreatePollVoteResponse.md)
 
 ### Authorization
 
@@ -1676,6 +1820,72 @@ Note: required parameters and the request body are positional; the optional para
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createWebhook()`
+
+```php
+createWebhook($tenant_id, $create_webhook_params): \FastComments\Client\Model\CreateWebhookResponse
+```
+
+
+
+Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$create_webhook_params = new \FastComments\Client\Model\CreateWebhookParams(); // \FastComments\Client\Model\CreateWebhookParams
+
+
+try {
+    $result = $apiInstance->createWebhook($tenant_id, $create_webhook_params);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->createWebhook: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **create_webhook_params** | [**\FastComments\Client\Model\CreateWebhookParams**](../Model/CreateWebhookParams.md)|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\CreateWebhookResponse**](../Model/CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `deleteComment()`
 
 ```php
@@ -2252,6 +2462,138 @@ try {
 ### Return type
 
 [**\FastComments\Client\Model\APIEmptyResponse**](../Model/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deletePoll()`
+
+```php
+deletePoll($tenant_id, $comment_id): \FastComments\Client\Model\APIEmptyResponse
+```
+
+
+
+Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+
+
+try {
+    $result = $apiInstance->deletePoll($tenant_id, $comment_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->deletePoll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\APIEmptyResponse**](../Model/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deletePollVote()`
+
+```php
+deletePollVote($tenant_id, $id): \FastComments\Client\Model\DeletePollVoteResponse
+```
+
+
+
+Retract a vote. The option it was cast on gives its tally back.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$id = 'id_example'; // string
+
+
+try {
+    $result = $apiInstance->deletePollVote($tenant_id, $id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->deletePollVote: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\DeletePollVoteResponse**](../Model/DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -2864,6 +3206,72 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `deleteWebhook()`
+
+```php
+deleteWebhook($tenant_id, $id): \FastComments\Client\Model\APIEmptyResponse
+```
+
+
+
+Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$id = 'id_example'; // string
+
+
+try {
+    $result = $apiInstance->deleteWebhook($tenant_id, $id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->deleteWebhook: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\APIEmptyResponse**](../Model/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `flagComment()`
 
 ```php
@@ -2964,13 +3372,20 @@ $apiInstance = new FastComments\Client\Api\DefaultApi(
     $config
 );
 
-$tenant_id = 'tenant_id_example'; // string
+$tenant_id = 'tenant_id_example'; // string | The tenant to read audit logs for.
 $options = [
-    'limit' => 3.4, // float
-    'skip' => 3.4, // float
-    'order' => new \FastComments\Client\Model\\FastComments\Client\Model\SORTDIR(), // \FastComments\Client\Model\SORTDIR
-    'after' => 3.4, // float
-    'before' => 3.4, // float
+    'limit' => 56, // int | How many logs to return. Max 10000, defaults to 1000.
+    'skip' => 56, // int | How many logs to skip, for paging.
+    'order' => new \FastComments\Client\Model\\FastComments\Client\Model\SORTDIR(), // \FastComments\Client\Model\SORTDIR | Sort direction on the event time. Defaults to DESC (newest first).
+    'after' => 56, // int
+    'before' => 56, // int
+    'username' => 'username_example', // string | Only return events performed by this username.
+    'ip' => 'ip_example', // string | Only return events from this IP address.
+    'crud_type' => 'crud_type_example', // string | Only return events of this type: c, r, u, d, or login.
+    'resource_name' => 'resource_name_example', // string | Only return events for this resource, e.g. User or Moderator.
+    'target_id' => 'target_id_example', // string | Only return events whose affected object has this id.
+    'target' => 'target_example', // string | Case-insensitive substring match on the affected object's label, e.g. a username or email.
+    'include_managed_tenants' => True, // bool | Also return events from tenants this tenant manages.
 ];
 
 
@@ -2988,16 +3403,163 @@ Note: required parameters and the request body are positional; the optional para
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **tenant_id** | **string**|  | |
-| **limit** | **float**|  | [optional] |
-| **skip** | **float**|  | [optional] |
-| **order** | [**\FastComments\Client\Model\SORTDIR**](../Model/.md)|  | [optional] |
-| **after** | **float**|  | [optional] |
-| **before** | **float**|  | [optional] |
+| **tenant_id** | **string**| The tenant to read audit logs for. | |
+| **limit** | **int**| How many logs to return. Max 10000, defaults to 1000. | [optional] |
+| **skip** | **int**| How many logs to skip, for paging. | [optional] |
+| **order** | [**\FastComments\Client\Model\SORTDIR**](../Model/.md)| Sort direction on the event time. Defaults to DESC (newest first). | [optional] |
+| **after** | **int**|  | [optional] |
+| **before** | **int**|  | [optional] |
+| **username** | **string**| Only return events performed by this username. | [optional] |
+| **ip** | **string**| Only return events from this IP address. | [optional] |
+| **crud_type** | **string**| Only return events of this type: c, r, u, d, or login. | [optional] |
+| **resource_name** | **string**| Only return events for this resource, e.g. User or Moderator. | [optional] |
+| **target_id** | **string**| Only return events whose affected object has this id. | [optional] |
+| **target** | **string**| Case-insensitive substring match on the affected object&#39;s label, e.g. a username or email. | [optional] |
+| **include_managed_tenants** | **bool**| Also return events from tenants this tenant manages. | [optional] |
 
 ### Return type
 
 [**\FastComments\Client\Model\GetAuditLogsResponse**](../Model/GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getBatchJob()`
+
+```php
+getBatchJob($tenant_id, $id): \FastComments\Client\Model\GetBatchJobAPIResponse
+```
+
+
+
+Status, progress and, once done, the result of one batch job.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$id = 'id_example'; // string
+
+
+try {
+    $result = $apiInstance->getBatchJob($tenant_id, $id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getBatchJob: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\GetBatchJobAPIResponse**](../Model/GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getBatchJobs()`
+
+```php
+getBatchJobs($tenant_id, $options): \FastComments\Client\Model\GetBatchJobsAPIResponse
+```
+
+
+
+The tenant's batch jobs (imports, exports, page migrations...), newest first.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$options = [
+    'type' => 'type_example', // string | Only jobs of this type, for example migrate-pages.
+    'status' => 'status_example', // string | Only jobs in this status: requested, running, success or failed.
+    'skip' => 56, // int | How many jobs to skip, for paging.
+];
+
+
+try {
+    $result = $apiInstance->getBatchJobs($tenant_id, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getBatchJobs: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **type** | **string**| Only jobs of this type, for example migrate-pages. | [optional] |
+| **status** | **string**| Only jobs in this status: requested, running, success or failed. | [optional] |
+| **skip** | **int**| How many jobs to skip, for paging. | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetBatchJobsAPIResponse**](../Model/GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -3758,6 +4320,70 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getMe()`
+
+```php
+getMe($tenant_id): \FastComments\Client\Model\GetMeResponse
+```
+
+
+
+Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+
+
+try {
+    $result = $apiInstance->getMe($tenant_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getMe: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\GetMeResponse**](../Model/GetMeResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getModerator()`
 
 ```php
@@ -4104,6 +4730,142 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getPageLikes()`
+
+```php
+getPageLikes($tenant_id, $url_id, $include_user_info): \FastComments\Client\Model\GetPageLikesAPIResponse
+```
+
+
+
+Like count for a page, optionally with the users who liked it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$url_id = 'url_id_example'; // string
+$include_user_info = new \FastComments\Client\Model\\FastComments\Client\Model\PageReactIncludeUserInfo(); // \FastComments\Client\Model\PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+
+
+try {
+    $result = $apiInstance->getPageLikes($tenant_id, $url_id, $include_user_info);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getPageLikes: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **url_id** | **string**|  | |
+| **include_user_info** | [**\FastComments\Client\Model\PageReactIncludeUserInfo**](../Model/.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPageLikesAPIResponse**](../Model/GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPageReacts()`
+
+```php
+getPageReacts($tenant_id, $url_id, $include_user_info): \FastComments\Client\Model\GetPageReactsAPIResponse
+```
+
+
+
+Custom react counts for a page, optionally with the users who reacted.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$url_id = 'url_id_example'; // string
+$include_user_info = new \FastComments\Client\Model\\FastComments\Client\Model\PageReactIncludeUserInfo(); // \FastComments\Client\Model\PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+
+
+try {
+    $result = $apiInstance->getPageReacts($tenant_id, $url_id, $include_user_info);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getPageReacts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **url_id** | **string**|  | |
+| **include_user_info** | [**\FastComments\Client\Model\PageReactIncludeUserInfo**](../Model/.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPageReactsAPIResponse**](../Model/GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getPages()`
 
 ```php
@@ -4310,6 +5072,210 @@ Note: required parameters and the request body are positional; the optional para
 ### Return type
 
 [**\FastComments\Client\Model\GetPendingWebhookEventsResponse**](../Model/GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPoll()`
+
+```php
+getPoll($tenant_id, $comment_id): \FastComments\Client\Model\GetPollResponse
+```
+
+
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+
+
+try {
+    $result = $apiInstance->getPoll($tenant_id, $comment_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getPoll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPollResponse**](../Model/GetPollResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPollVote()`
+
+```php
+getPollVote($tenant_id, $id): \FastComments\Client\Model\GetPollVoteResponse
+```
+
+
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$id = 'id_example'; // string
+
+
+try {
+    $result = $apiInstance->getPollVote($tenant_id, $id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getPollVote: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPollVoteResponse**](../Model/GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getPollVotes()`
+
+```php
+getPollVotes($tenant_id, $comment_id, $options): \FastComments\Client\Model\GetPollVotesResponse
+```
+
+
+
+The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+$options = [
+    'voter_id' => 'voter_id_example', // string
+    'option_id' => 'option_id_example', // string
+    'skip' => 56, // int
+];
+
+
+try {
+    $result = $apiInstance->getPollVotes($tenant_id, $comment_id, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getPollVotes: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+| **voter_id** | **string**|  | [optional] |
+| **option_id** | **string**|  | [optional] |
+| **skip** | **int**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPollVotesResponse**](../Model/GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -5996,6 +6962,220 @@ Note: required parameters and the request body are positional; the optional para
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getWebhookSamplePayloads()`
+
+```php
+getWebhookSamplePayloads($tenant_id, $options): \FastComments\Client\Model\GetWebhookSamplePayloadsResponse
+```
+
+
+
+Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$options = [
+    'event' => new \FastComments\Client\Model\\FastComments\Client\Model\WebhookEventName(), // \FastComments\Client\Model\WebhookEventName
+    'limit' => 3.4, // float
+];
+
+
+try {
+    $result = $apiInstance->getWebhookSamplePayloads($tenant_id, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getWebhookSamplePayloads: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **event** | [**\FastComments\Client\Model\WebhookEventName**](../Model/.md)|  | [optional] |
+| **limit** | **float**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetWebhookSamplePayloadsResponse**](../Model/GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebhooks()`
+
+```php
+getWebhooks($tenant_id, $options): \FastComments\Client\Model\GetWebhooksResponse
+```
+
+
+
+Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$options = [
+    'event' => new \FastComments\Client\Model\\FastComments\Client\Model\WebhookEventName(), // \FastComments\Client\Model\WebhookEventName
+    'domain' => 'domain_example', // string
+    'source' => new \FastComments\Client\Model\\FastComments\Client\Model\WebhookSource(), // \FastComments\Client\Model\WebhookSource
+    'skip' => 3.4, // float
+];
+
+
+try {
+    $result = $apiInstance->getWebhooks($tenant_id, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->getWebhooks: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **event** | [**\FastComments\Client\Model\WebhookEventName**](../Model/.md)|  | [optional] |
+| **domain** | **string**|  | [optional] |
+| **source** | [**\FastComments\Client\Model\WebhookSource**](../Model/.md)|  | [optional] |
+| **skip** | **float**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetWebhooksResponse**](../Model/GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `migratePages()`
+
+```php
+migratePages($tenant_id, $migrate_api_pages_data): \FastComments\Client\Model\QueuePageMigrationJobAPIResponse
+```
+
+
+
+Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$migrate_api_pages_data = new \FastComments\Client\Model\MigrateAPIPagesData(); // \FastComments\Client\Model\MigrateAPIPagesData
+
+
+try {
+    $result = $apiInstance->migratePages($tenant_id, $migrate_api_pages_data);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->migratePages: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **migrate_api_pages_data** | [**\FastComments\Client\Model\MigrateAPIPagesData**](../Model/MigrateAPIPagesData.md)|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\QueuePageMigrationJobAPIResponse**](../Model/QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `patchDomainConfig()`
 
 ```php
@@ -6194,6 +7374,74 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `patchPoll()`
+
+```php
+patchPoll($tenant_id, $comment_id, $comment_poll_patch): \FastComments\Client\Model\SavePollResponse
+```
+
+
+
+Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+$comment_poll_patch = new \FastComments\Client\Model\CommentPollPatch(); // \FastComments\Client\Model\CommentPollPatch
+
+
+try {
+    $result = $apiInstance->patchPoll($tenant_id, $comment_id, $comment_poll_patch);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->patchPoll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+| **comment_poll_patch** | [**\FastComments\Client\Model\CommentPollPatch**](../Model/CommentPollPatch.md)|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\SavePollResponse**](../Model/SavePollResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `patchSSOUser()`
 
 ```php
@@ -6314,6 +7562,76 @@ try {
 ### Return type
 
 [**\FastComments\Client\Model\PutDomainConfigResponse**](../Model/PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `putPoll()`
+
+```php
+putPoll($tenant_id, $comment_id, $comment_poll_put_input, $replace_votes): \FastComments\Client\Model\SavePollResponse
+```
+
+
+
+Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+$comment_poll_put_input = new \FastComments\Client\Model\CommentPollPutInput(); // \FastComments\Client\Model\CommentPollPutInput
+$replace_votes = True; // bool
+
+
+try {
+    $result = $apiInstance->putPoll($tenant_id, $comment_id, $comment_poll_put_input, $replace_votes);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->putPoll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+| **comment_poll_put_input** | [**\FastComments\Client\Model\CommentPollPutInput**](../Model/CommentPollPutInput.md)|  | |
+| **replace_votes** | **bool**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\SavePollResponse**](../Model/SavePollResponse.md)
 
 ### Authorization
 
@@ -7012,6 +8330,72 @@ Note: required parameters and the request body are positional; the optional para
 ### Return type
 
 [**\FastComments\Client\Model\FlagCommentResponse**](../Model/FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `undoPageMigrations()`
+
+```php
+undoPageMigrations($tenant_id, $undo_id): \FastComments\Client\Model\QueuePageMigrationJobAPIResponse
+```
+
+
+
+Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: api_key
+$config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = FastComments\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new FastComments\Client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$undo_id = 'undo_id_example'; // string
+
+
+try {
+    $result = $apiInstance->undoPageMigrations($tenant_id, $undo_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DefaultApi->undoPageMigrations: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **undo_id** | **string**|  | |
+
+### Return type
+
+[**\FastComments\Client\Model\QueuePageMigrationJobAPIResponse**](../Model/QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

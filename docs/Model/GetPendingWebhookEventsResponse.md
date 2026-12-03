@@ -5,6 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**\FastComments\Client\Model\APIStatus**](APIStatus.md) |  |
-**pending_webhook_events** | [**\FastComments\Client\Model\PendingCommentToSyncOutbound[]**](PendingCommentToSyncOutbound.md) |  |
+**pending_webhook_events** | [**\FastComments\Client\Model\APIPendingWebhookEvent[]**](APIPendingWebhookEvent.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

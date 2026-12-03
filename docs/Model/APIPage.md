@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **root_comment_count** | **int** |  |
 **comment_count** | **int** |  |
 **created_at** | **\DateTime** |  |
-**title** | **string** |  |
+**title** | **string** |  | [optional]
 **url** | **string** |  | [optional]
 **url_id** | **string** |  |
 **id** | **string** |  |

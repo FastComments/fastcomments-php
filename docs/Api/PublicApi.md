@@ -32,6 +32,7 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**getOfflineUsers()**](PublicApi.md#getOfflineUsers) | **GET** /pages/{tenantId}/users/offline |  |
 | [**getOnlineUsers()**](PublicApi.md#getOnlineUsers) | **GET** /pages/{tenantId}/users/online |  |
 | [**getPagesPublic()**](PublicApi.md#getPagesPublic) | **GET** /pages/{tenantId} |  |
+| [**getPollVoters()**](PublicApi.md#getPollVoters) | **GET** /polls/{tenantId}/{commentId}/voters |  |
 | [**getTranslations()**](PublicApi.md#getTranslations) | **GET** /translations/{namespace}/{component} |  |
 | [**getUserNotificationCount()**](PublicApi.md#getUserNotificationCount) | **GET** /user-notifications/get-count |  |
 | [**getUserNotifications()**](PublicApi.md#getUserNotifications) | **GET** /user-notifications |  |
@@ -49,6 +50,7 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**resetUserNotifications()**](PublicApi.md#resetUserNotifications) | **POST** /user-notifications/reset |  |
 | [**searchUsers()**](PublicApi.md#searchUsers) | **GET** /user-search/{tenantId} |  |
 | [**setCommentText()**](PublicApi.md#setCommentText) | **POST** /comments/{tenantId}/{commentId}/update-text |  |
+| [**translateComments()**](PublicApi.md#translateComments) | **POST** /comments/{tenantId}/translations |  |
 | [**unBlockCommentPublic()**](PublicApi.md#unBlockCommentPublic) | **DELETE** /block-from-comment/{commentId} |  |
 | [**unLockComment()**](PublicApi.md#unLockComment) | **POST** /comments/{tenantId}/{commentId}/unlock |  |
 | [**unPinComment()**](PublicApi.md#unPinComment) | **POST** /comments/{tenantId}/{commentId}/unpin |  |
@@ -58,6 +60,7 @@ All URIs are relative to https://fastcomments.com, except if the operation defin
 | [**updateUserNotificationStatus()**](PublicApi.md#updateUserNotificationStatus) | **POST** /user-notifications/{notificationId}/mark/{newStatus} |  |
 | [**uploadImage()**](PublicApi.md#uploadImage) | **POST** /upload-image/{tenantId} |  |
 | [**voteComment()**](PublicApi.md#voteComment) | **POST** /comments/{tenantId}/{commentId}/vote |  |
+| [**votePoll()**](PublicApi.md#votePoll) | **PUT** /polls/{tenantId}/{commentId}/vote |  |
 
 
 ## `blockFromCommentPublic()`
@@ -211,6 +214,7 @@ $comment_data = new \FastComments\Client\Model\CommentData(); // \FastComments\C
 $options = [
     'session_id' => 'session_id_example', // string
     'sso' => 'sso_example', // string
+    'locale' => 'locale_example', // string
 ];
 
 
@@ -234,6 +238,7 @@ Note: required parameters and the request body are positional; the optional para
 | **comment_data** | [**\FastComments\Client\Model\CommentData**](../Model/CommentData.md)|  | |
 | **session_id** | **string**|  | [optional] |
 | **sso** | **string**|  | [optional] |
+| **locale** | **string**|  | [optional] |
 
 ### Return type
 
@@ -321,7 +326,7 @@ No authorization required
 ## `createV1PageReact()`
 
 ```php
-createV1PageReact($tenant_id, $url_id, $title): \FastComments\Client\Model\CreateV1PageReact
+createV1PageReact($tenant_id, $url_id, $options): \FastComments\Client\Model\CreateV1PageReact
 ```
 
 
@@ -342,11 +347,14 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
-$title = 'title_example'; // string
+$options = [
+    'title' => 'title_example', // string
+    'sso' => 'sso_example', // string
+];
 
 
 try {
-    $result = $apiInstance->createV1PageReact($tenant_id, $url_id, $title);
+    $result = $apiInstance->createV1PageReact($tenant_id, $url_id, $options);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->createV1PageReact: ', $e->getMessage(), PHP_EOL;
@@ -355,11 +363,14 @@ try {
 
 ### Parameters
 
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
 | **title** | **string**|  | [optional] |
+| **sso** | **string**|  | [optional] |
 
 ### Return type
 
@@ -381,7 +392,7 @@ No authorization required
 ## `createV2PageReact()`
 
 ```php
-createV2PageReact($tenant_id, $url_id, $id, $title): \FastComments\Client\Model\CreateV1PageReact
+createV2PageReact($tenant_id, $url_id, $id, $options): \FastComments\Client\Model\CreateV1PageReact
 ```
 
 
@@ -403,11 +414,14 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
 $id = 'id_example'; // string
-$title = 'title_example'; // string
+$options = [
+    'title' => 'title_example', // string
+    'sso' => 'sso_example', // string
+];
 
 
 try {
-    $result = $apiInstance->createV2PageReact($tenant_id, $url_id, $id, $title);
+    $result = $apiInstance->createV2PageReact($tenant_id, $url_id, $id, $options);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->createV2PageReact: ', $e->getMessage(), PHP_EOL;
@@ -416,12 +430,15 @@ try {
 
 ### Parameters
 
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
 | **id** | **string**|  | |
 | **title** | **string**|  | [optional] |
+| **sso** | **string**|  | [optional] |
 
 ### Return type
 
@@ -649,7 +666,7 @@ No authorization required
 ## `deleteV1PageReact()`
 
 ```php
-deleteV1PageReact($tenant_id, $url_id): \FastComments\Client\Model\CreateV1PageReact
+deleteV1PageReact($tenant_id, $url_id, $sso): \FastComments\Client\Model\CreateV1PageReact
 ```
 
 
@@ -670,10 +687,11 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
+$sso = 'sso_example'; // string
 
 
 try {
-    $result = $apiInstance->deleteV1PageReact($tenant_id, $url_id);
+    $result = $apiInstance->deleteV1PageReact($tenant_id, $url_id, $sso);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->deleteV1PageReact: ', $e->getMessage(), PHP_EOL;
@@ -686,6 +704,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
+| **sso** | **string**|  | [optional] |
 
 ### Return type
 
@@ -707,7 +726,7 @@ No authorization required
 ## `deleteV2PageReact()`
 
 ```php
-deleteV2PageReact($tenant_id, $url_id, $id): \FastComments\Client\Model\CreateV1PageReact
+deleteV2PageReact($tenant_id, $url_id, $id, $sso): \FastComments\Client\Model\CreateV1PageReact
 ```
 
 
@@ -729,10 +748,11 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
 $id = 'id_example'; // string
+$sso = 'sso_example'; // string
 
 
 try {
-    $result = $apiInstance->deleteV2PageReact($tenant_id, $url_id, $id);
+    $result = $apiInstance->deleteV2PageReact($tenant_id, $url_id, $id, $sso);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->deleteV2PageReact: ', $e->getMessage(), PHP_EOL;
@@ -746,6 +766,7 @@ try {
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
 | **id** | **string**|  | |
+| **sso** | **string**|  | [optional] |
 
 ### Return type
 
@@ -1079,6 +1100,8 @@ $options = [
     'custom_config_str' => 'custom_config_str_example', // string
     'after_comment_id' => 'after_comment_id_example', // string
     'before_comment_id' => 'before_comment_id_example', // string
+    'question_id' => 'question_id_example', // string
+    'question_value' => 56, // int
 ];
 
 
@@ -1124,6 +1147,8 @@ Note: required parameters and the request body are positional; the optional para
 | **custom_config_str** | **string**|  | [optional] |
 | **after_comment_id** | **string**|  | [optional] |
 | **before_comment_id** | **string**|  | [optional] |
+| **question_id** | **string**|  | [optional] |
+| **question_value** | **int**|  | [optional] |
 
 ### Return type
 
@@ -1808,6 +1833,78 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getPollVoters()`
+
+```php
+getPollVoters($tenant_id, $comment_id, $options): \FastComments\Client\Model\GetPollVoterNamesSuccessResponse
+```
+
+
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FastComments\Client\Api\PublicApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+$options = [
+    'url_id' => 'url_id_example', // string
+    'page' => 56, // int
+    'search' => 'search_example', // string
+    'sso' => 'sso_example', // string
+];
+
+
+try {
+    $result = $apiInstance->getPollVoters($tenant_id, $comment_id, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PublicApi->getPollVoters: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+| **url_id** | **string**|  | [optional] |
+| **page** | **int**|  | [optional] |
+| **search** | **string**|  | [optional] |
+| **sso** | **string**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\GetPollVoterNamesSuccessResponse**](../Model/GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getTranslations()`
 
 ```php
@@ -2201,7 +2298,7 @@ No authorization required
 ## `getV1PageLikes()`
 
 ```php
-getV1PageLikes($tenant_id, $url_id): \FastComments\Client\Model\GetV1PageLikes
+getV1PageLikes($tenant_id, $url_id, $options): \FastComments\Client\Model\GetV1PageLikes
 ```
 
 
@@ -2222,10 +2319,14 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
+$options = [
+    'sso' => 'sso_example', // string
+    'include_user_info' => new \FastComments\Client\Model\\FastComments\Client\Model\PageReactIncludeUserInfo(), // \FastComments\Client\Model\PageReactIncludeUserInfo | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+];
 
 
 try {
-    $result = $apiInstance->getV1PageLikes($tenant_id, $url_id);
+    $result = $apiInstance->getV1PageLikes($tenant_id, $url_id, $options);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->getV1PageLikes: ', $e->getMessage(), PHP_EOL;
@@ -2234,10 +2335,14 @@ try {
 
 ### Parameters
 
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
+| **sso** | **string**|  | [optional] |
+| **include_user_info** | [**\FastComments\Client\Model\PageReactIncludeUserInfo**](../Model/.md)| When set, returns the users who liked the page (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] |
 
 ### Return type
 
@@ -2259,7 +2364,7 @@ No authorization required
 ## `getV2PageReactUsers()`
 
 ```php
-getV2PageReactUsers($tenant_id, $url_id, $id): \FastComments\Client\Model\GetV2PageReactUsersResponse
+getV2PageReactUsers($tenant_id, $url_id, $id, $sso): \FastComments\Client\Model\GetV2PageReactUsersResponse
 ```
 
 
@@ -2281,10 +2386,11 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
 $id = 'id_example'; // string
+$sso = 'sso_example'; // string
 
 
 try {
-    $result = $apiInstance->getV2PageReactUsers($tenant_id, $url_id, $id);
+    $result = $apiInstance->getV2PageReactUsers($tenant_id, $url_id, $id, $sso);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->getV2PageReactUsers: ', $e->getMessage(), PHP_EOL;
@@ -2298,6 +2404,7 @@ try {
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
 | **id** | **string**|  | |
+| **sso** | **string**|  | [optional] |
 
 ### Return type
 
@@ -2319,7 +2426,7 @@ No authorization required
 ## `getV2PageReacts()`
 
 ```php
-getV2PageReacts($tenant_id, $url_id): \FastComments\Client\Model\GetV2PageReacts
+getV2PageReacts($tenant_id, $url_id, $options): \FastComments\Client\Model\GetV2PageReacts
 ```
 
 
@@ -2340,10 +2447,14 @@ $apiInstance = new FastComments\Client\Api\PublicApi(
 
 $tenant_id = 'tenant_id_example'; // string
 $url_id = 'url_id_example'; // string
+$options = [
+    'sso' => 'sso_example', // string
+    'include_user_info' => new \FastComments\Client\Model\\FastComments\Client\Model\PageReactIncludeUserInfo(), // \FastComments\Client\Model\PageReactIncludeUserInfo | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+];
 
 
 try {
-    $result = $apiInstance->getV2PageReacts($tenant_id, $url_id);
+    $result = $apiInstance->getV2PageReacts($tenant_id, $url_id, $options);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PublicApi->getV2PageReacts: ', $e->getMessage(), PHP_EOL;
@@ -2352,10 +2463,14 @@ try {
 
 ### Parameters
 
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **tenant_id** | **string**|  | |
 | **url_id** | **string**|  | |
+| **sso** | **string**|  | [optional] |
+| **include_user_info** | [**\FastComments\Client\Model\PageReactIncludeUserInfo**](../Model/.md)| When set, returns the users for each react id (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] |
 
 ### Return type
 
@@ -2877,6 +2992,76 @@ Note: required parameters and the request body are positional; the optional para
 ### Return type
 
 [**\FastComments\Client\Model\PublicAPISetCommentTextResponse**](../Model/PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `translateComments()`
+
+```php
+translateComments($tenant_id, $url_id, $comment_translations_request, $options): \FastComments\Client\Model\CommentTranslationsResponse
+```
+
+
+
+Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FastComments\Client\Api\PublicApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$url_id = 'url_id_example'; // string
+$comment_translations_request = new \FastComments\Client\Model\CommentTranslationsRequest(); // \FastComments\Client\Model\CommentTranslationsRequest
+$options = [
+    'sso' => 'sso_example', // string
+    'locale' => 'locale_example', // string
+];
+
+
+try {
+    $result = $apiInstance->translateComments($tenant_id, $url_id, $comment_translations_request, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PublicApi->translateComments: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **url_id** | **string**|  | |
+| **comment_translations_request** | [**\FastComments\Client\Model\CommentTranslationsRequest**](../Model/CommentTranslationsRequest.md)|  | |
+| **sso** | **string**|  | [optional] |
+| **locale** | **string**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\CommentTranslationsResponse**](../Model/CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -3467,6 +3652,76 @@ Note: required parameters and the request body are positional; the optional para
 ### Return type
 
 [**\FastComments\Client\Model\VoteResponse**](../Model/VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `votePoll()`
+
+```php
+votePoll($tenant_id, $comment_id, $vote_poll_body, $options): \FastComments\Client\Model\VotePollResponse
+```
+
+
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new FastComments\Client\Api\PublicApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+
+$tenant_id = 'tenant_id_example'; // string
+$comment_id = 'comment_id_example'; // string
+$vote_poll_body = new \FastComments\Client\Model\VotePollBody(); // \FastComments\Client\Model\VotePollBody
+$options = [
+    'url_id' => 'url_id_example', // string
+    'broadcast_id' => 'broadcast_id_example', // string
+    'sso' => 'sso_example', // string
+];
+
+
+try {
+    $result = $apiInstance->votePoll($tenant_id, $comment_id, $vote_poll_body, $options);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PublicApi->votePoll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Note: required parameters and the request body are positional; the optional parameters listed below are passed as keys of the `$options` array.
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tenant_id** | **string**|  | |
+| **comment_id** | **string**|  | |
+| **vote_poll_body** | [**\FastComments\Client\Model\VotePollBody**](../Model/VotePollBody.md)|  | |
+| **url_id** | **string**|  | [optional] |
+| **broadcast_id** | **string**|  | [optional] |
+| **sso** | **string**|  | [optional] |
+
+### Return type
+
+[**\FastComments\Client\Model\VotePollResponse**](../Model/VotePollResponse.md)
 
 ### Authorization
 

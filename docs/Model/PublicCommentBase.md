@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **is_spam** | **bool** |  | [optional]
 **anon_user_id** | **string** |  | [optional]
 **feedback_ids** | **string[]** |  | [optional]
+**poll** | [**\FastComments\Client\Model\CommentPoll**](CommentPoll.md) |  | [optional]
 **requires_verification** | **bool** |  | [optional]
 **edit_key** | **string** |  | [optional]
 **approved** | **bool** |  | [optional]

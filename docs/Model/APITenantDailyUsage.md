@@ -5,23 +5,23 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  |
-**tenant_id** | **string** |  |
+**tenant_id** | **string** |  | [optional]
 **year_number** | **float** |  |
 **month_number** | **float** |  |
 **day_number** | **float** |  |
-**comment_fetch_count** | **float** |  |
-**comment_create_count** | **float** |  |
-**conversation_create_count** | **float** |  |
-**vote_count** | **float** |  |
-**account_created_count** | **float** |  |
-**user_mention_search** | **float** |  |
-**hash_tag_search** | **float** |  |
-**gif_search_trending** | **float** |  |
-**gif_search** | **float** |  |
-**api_credits_used** | **float** |  |
+**comment_fetch_count** | **float** |  | [optional]
+**comment_create_count** | **float** |  | [optional]
+**conversation_create_count** | **float** |  | [optional]
+**vote_count** | **float** |  | [optional]
+**account_created_count** | **float** |  | [optional]
+**user_mention_search** | **float** |  | [optional]
+**hash_tag_search** | **float** |  | [optional]
+**gif_search_trending** | **float** |  | [optional]
+**gif_search** | **float** |  | [optional]
+**api_credits_used** | **float** |  | [optional]
 **created_at** | **\DateTime** |  |
-**billed** | **bool** |  |
-**ignored** | **bool** |  |
-**api_error_count** | **float** |  |
+**billed** | **bool** |  | [optional]
+**ignored** | **bool** |  | [optional]
+**api_error_count** | **float** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

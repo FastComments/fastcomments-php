@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **is_spam** | **bool** |  | [optional]
 **anon_user_id** | **string** |  | [optional]
 **feedback_ids** | **string[]** |  | [optional]
+**poll** | [**\FastComments\Client\Model\CommentPoll**](CommentPoll.md) |  | [optional]
 **flag_count** | **int** |  | [optional]
 **domain** | **string** |  | [optional]
 **url** | **string** |  |

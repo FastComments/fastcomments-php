@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**users** | [**\FastComments\Client\Model\PageReactUser[]**](PageReactUser.md) | Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional]
 **url_id_ws** | **string** |  |
 **did_like** | **bool** |  |
 **comment_count** | **int** |  |

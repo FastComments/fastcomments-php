@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **vote** | [**\FastComments\Client\Model\PubSubVote**](PubSubVote.md) |  | [optional]
 **comment** | [**\FastComments\Client\Model\PubSubComment**](PubSubComment.md) |  | [optional]
 **feed_post** | [**\FastComments\Client\Model\FeedPost**](FeedPost.md) |  | [optional]
+**comment_id** | **string** |  | [optional]
+**poll** | [**\FastComments\Client\Model\CommentPollUpdate**](CommentPollUpdate.md) |  | [optional]
 **extra_info** | [**\FastComments\Client\Model\LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional]
 **config** | **object** |  | [optional]
 **is_closed** | **bool** |  | [optional]

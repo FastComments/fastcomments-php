@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **send_profane_to_spam** | **bool** |  | [optional]
 **has_flex_pricing** | **bool** |  | [optional]
 **has_auditing** | **bool** |  | [optional]
+**has_debranding** | **bool** |  | [optional]
 **flex_last_billed_amount** | **float** |  | [optional]
 **de_anon_ip_addr** | **float** |  | [optional]
 **meta** | **array<string,string>** | Construct a type with a set of properties K of type T | [optional]

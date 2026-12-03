@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **payment_frequency** | **float** |  | [optional]
 **billing_info_valid** | **bool** |  | [optional]
 **billing_handled_externally** | **bool** |  | [optional]
-**created_by** | **string** |  | [optional]
 **is_setup** | **bool** |  | [optional]
 **billing_info** | [**\FastComments\Client\Model\BillingInfo**](BillingInfo.md) |  | [optional]
 **stripe_customer_id** | **string** |  | [optional]
